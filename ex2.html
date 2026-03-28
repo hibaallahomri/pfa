@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function calculerSomme()
+{
+    // lire la valeur de n
+    var n = parseInt(document.getElementById("n").value);
+
+    // variable somme
+    var somme = 0;
+
+    // boucle de 1 à n
+    for(var i = 1; i <= n; i++)
+    {
+        somme = somme + i;
+    }
+
+    // afficher le résultat
+    document.getElementById("res").innerHTML = somme;
+}
+</script>
+</head>
+<body>
+<h2>Somme des premiers entiers</h2>
+
+Valeur de n :
+<input type="number" id="n">
+
+<button onclick="calculerSomme()">Calculer</button>
+
+<p>Résultat : <span id="res"></span></p>
+</body>
+</html>

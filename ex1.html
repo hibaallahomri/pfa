@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calcul de moyenne</title>
+<script>
+
+function calculerMoyenne()
+{
+    // récupérer les notes saisies par l'utilisateur
+    var n1 = parseFloat(document.getElementById("note1").value);
+    var n2 = parseFloat(document.getElementById("note2").value);
+    var n3 = parseFloat(document.getElementById("note3").value);
+
+    // calcul de la moyenne
+    var moyenne = (n1 + n2 + n3) / 3;
+
+    // afficher la moyenne
+    document.getElementById("moy").innerHTML = moyenne;
+
+    // commentaire selon la moyenne
+    var commentaire;
+
+    if(moyenne < 10)
+        commentaire = "Insuffisant";
+    else if(moyenne < 12)
+        commentaire = "Passable";
+    else if(moyenne < 14)
+        commentaire = "Assez Bien";
+    else if(moyenne < 16)
+        commentaire = "Bien";
+    else
+        commentaire = "Très Bien";
+
+    // afficher le commentaire
+    document.getElementById("comm").innerHTML = commentaire;
+}
+
+</script>
+</head>
+
+<body>
+
+<h2>Calcul de moyenne</h2>
+
+Note DS1 :
+<input type="number" id="note1"><br><br>
+
+Note DS2 :
+<input type="number" id="note2"><br><br>
+
+Note DS3 :
+<input type="number" id="note3"><br><br>
+
+<button onclick="calculerMoyenne()">Calculer</button>
+
+<p>Moyenne obtenue : <span id="moy"></span></p>
+<p>Commentaire : <span id="comm"></span></p>
+
+</body>
+</html>

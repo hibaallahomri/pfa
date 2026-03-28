@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+
+function calculerStats()
+{
+    // lire la suite de nombres
+    var texte = document.getElementById("liste").value;
+
+    // transformer en tableau
+    var tab = texte.split(",");
+
+    var somme = 0;
+
+    // initialisation min et max
+    var min = parseFloat(tab[0]);
+    var max = parseFloat(tab[0]);
+
+    for(var i = 0; i < tab.length; i++)
+    {
+        var num = parseFloat(tab[i]);
+
+        somme += num;
+
+        if(num < min)
+            min = num;
+
+        if(num > max)
+            max = num;
+    }
+
+    // moyenne
+    var moyenne = somme / tab.length;
+
+    // affichage
+    document.getElementById("moy").innerHTML = moyenne;
+    document.getElementById("min").innerHTML = min;
+    document.getElementById("max").innerHTML = max;
+}
+
+</script>
+</head>
+
+<body>
+
+<h2>Calculs statistiques</h2>
+
+Entrer les nombres :
+<input type="text" id="liste">
+
+<button onclick="calculerStats()">Calculer</button>
+
+<p>Moyenne : <span id="moy"></span></p>
+<p>Minimum : <span id="min"></span></p>
+<p>Maximum : <span id="max"></span></p>
+
+</body>
+</html>

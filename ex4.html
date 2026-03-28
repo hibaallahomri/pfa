@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+
+function afficherImage()
+{
+    // récupérer le choix
+    var choix = document.getElementById("forme").value;
+
+    // changer l'image
+    document.getElementById("img").src = choix;
+}
+
+</script>
+</head>
+
+<body>
+
+<h2>Formes géométriques</h2>
+
+<select id="forme" onchange="afficherImage()">
+
+<option value="carre.png">Carré</option>
+<option value="rectangle.png">Rectangle</option>
+<option value="triangle.png">Triangle</option>
+<option value="cercle.png">Cercle</option>
+
+</select>
+
+<br><br>
+
+<img id="img" width="200">
+
+</body>
+</html>
